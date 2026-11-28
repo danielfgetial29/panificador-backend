@@ -7,10 +7,13 @@ import com.planificador.planificador_backend.model.Task;
 import com.planificador.planificador_backend.repository.TaskRepository;
 import com.planificador.planificador_backend.utils.enums.TaskPriority;
 import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+@Service
+@Transactional
 public class TaskServiceImpl implements TaskService {
 
     private final TaskRepository taskRepository;
