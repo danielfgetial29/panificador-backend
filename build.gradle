@@ -4,6 +4,18 @@ plugins {
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
+def dotenvVars = [:]
+def envFile = file('.env')
+if (envFile.exists()) {
+	envFile.eachLine { line ->
+		line = line.trim()
+		if (line && !line.startsWith('#') && line.contains('=')) {
+			def (key, value) = line.split('=', 2)
+			dotenvVars[key.trim()] = value.trim().replaceAll(/^["']|["']$/, '')
+		}
+	}
+}
+
 group = 'com.planificador'
 version = '0.0.1-SNAPSHOT'
 
@@ -20,6 +32,7 @@ repositories {
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	compileOnly 'org.projectlombok:lombok'
 	runtimeOnly 'com.mysql:mysql-connector-j'
 	annotationProcessor 'org.projectlombok:lombok'
@@ -32,4 +45,8 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+bootRun {
+	environment dotenvVars
 }
